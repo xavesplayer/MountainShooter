@@ -1,9 +1,9 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 import pygame
-from game_code.menu import Menu, MENU_OPTION
-from game_code.const import WIN_WIDTH, WIN_HEIGHT
-from game_code.level import Level
+from game_code.Menu import Menu, MENU_OPTION
+from game_code.Const import WIN_WIDTH, WIN_HEIGHT
+from game_code.Level import Level
 
 class Game:
     def __init__(self):

@@ -1,4 +1,4 @@
-from game_code.game import Game
+from game_code.Game import Game
 
 game = Game()
 game.run()

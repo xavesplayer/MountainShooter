@@ -4,7 +4,7 @@ import pygame.image
 from pygame import Surface, Rect
 from pygame.font import Font
 
-from game_code.const import WIN_WIDTH,C_ORANGE, C_WHITE, C_YELLOW, MENU_OPTION
+from game_code.Const import WIN_WIDTH, C_ORANGE, C_WHITE, C_YELLOW, MENU_OPTION
 
 class Menu:
     def __init__(self, window):

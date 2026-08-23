@@ -1,8 +1,8 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 
-from game_code.const import ENTITY_SPEED, WIN_WIDTH
-from game_code.entity import Entity
+from game_code.Const import ENTITY_SPEED, WIN_WIDTH
+from game_code.Entity import Entity
 
 
 class Background(Entity):
