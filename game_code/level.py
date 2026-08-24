@@ -6,6 +6,7 @@ import sys
 import pygame
 from pygame.font import Font
 
+from game_code.EntityMediator import EntityMediator
 from game_code.Const import C_WHITE, EVENT_ENEMY, MENU_OPTION, SPAWN_TIME, WIN_HEIGHT
 from game_code.Entity import Entity
 from game_code.EntityFactory import EntityFactory
@@ -46,6 +47,10 @@ class Level:
             self.level_text(14, f'fps: {clock.get_fps():.0f}', C_WHITE, (10, WIN_HEIGHT - 35))
             self.level_text(14, f'entidades: {len(self.entity_list)}', C_WHITE, (10, WIN_HEIGHT - 20))
             pygame.display.flip()
+            # Verifyng collisions
+            EntityMediator.verify_collision(entity_list=self.entity_list)
+            # verifyng health status
+            EntityMediator.verify_health(entity_list=self.entity_list)
         pass
 
     def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple):

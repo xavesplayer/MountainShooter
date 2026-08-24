@@ -21,6 +21,20 @@ ENTITY_SPEED = {
     'Enemy1': 2,
     'Enemy2': 1,
 }
+ENTITY_HEALTH = {
+    'Level1Bg0': 999,
+    'Level1Bg1': 999,
+    'Level1Bg2': 999,
+    'Level1Bg3': 999,
+    'Level1Bg4': 999,
+    'Level1Bg5': 999,
+    'Level1Bg6': 999,
+    'Player1': 150,
+    'Player2': 150,
+    'Enemy1': 75,
+    'Enemy2': 120,
+}
+
 
 # M
 MENU_OPTION = ('NEW GAME 1P',
