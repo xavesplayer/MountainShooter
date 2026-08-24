@@ -1,5 +1,8 @@
+from game_code.Const import WIN_WIDTH
 from game_code.Enemy import Enemy
+from game_code.EnemyShot import EnemyShot
 from game_code.Entity import Entity
+from game_code.PlayerShot import PlayerShot
 
 
 class EntityMediator:
@@ -8,6 +11,12 @@ class EntityMediator:
     def __verify_collision_window(ent: Entity): # __ faz o método ser privado à classe
         if isinstance(ent, Enemy):
             if ent.rect.right < 0:
+                ent.health = 0
+        if isinstance(ent, PlayerShot):
+            if ent.rect.left >= WIN_WIDTH:
+                ent.health = 0
+        if isinstance(ent, EnemyShot):
+            if ent.rect.right <= 0:
                 ent.health = 0
         pass
 
