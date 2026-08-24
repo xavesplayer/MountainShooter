@@ -11,6 +11,6 @@ class Enemy(Entity):
     
 
     def move(self, ):
-        self.rect.centerx -= ENTITY_SPEED[self.name] #velocidade das imagens
+        self.rect.centerx -= ENTITY_SPEED[self.name] # velocidade das imagens
         if self.rect.right <= 0:
             self.rect.left = WIN_WIDTH
