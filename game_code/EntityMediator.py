@@ -2,33 +2,50 @@ from game_code.Const import WIN_WIDTH
 from game_code.Enemy import Enemy
 from game_code.EnemyShot import EnemyShot
 from game_code.Entity import Entity
+from game_code.Player import Player
 from game_code.PlayerShot import PlayerShot
 
 
 class EntityMediator:
-    
+
     @staticmethod
-    def __verify_collision_window(ent: Entity): # __ Make the method be private to the class
+    def __verify_collision_window(ent: Entity):
         if isinstance(ent, Enemy):
             if ent.rect.right < 0:
                 ent.health = 0
-        if isinstance(ent, PlayerShot):
+        elif isinstance(ent, PlayerShot):
             if ent.rect.left >= WIN_WIDTH:
                 ent.health = 0
-        if isinstance(ent, EnemyShot):
+        elif isinstance(ent, EnemyShot):
             if ent.rect.right <= 0:
                 ent.health = 0
-        pass
 
 
     @staticmethod
-    def verify_collision(entity_list: list[Entity]):
-        for i in range(len(entity_list)):
-            entity1 = entity_list[i]
-            EntityMediator.__verify_collision_window(entity1)
-        for j in range(len(entity_list)):
-            entity2 = entity_list[j]
+    def __verify_interaction_entity(ent1, ent2):
+        valid_interaction = False
+        if isinstance(ent1, Enemy) and isinstance(ent2, PlayerShot):
+            valid_interaction = True
+        elif isinstance(ent1, PlayerShot) and isinstance(ent2, Enemy):
+            valid_interaction = True
+        elif isinstance(ent1, Player) and isinstance(ent2, EnemyShot):
+            valid_interaction = True
+        elif isinstance(ent1, EnemyShot) and isinstance(ent2, Player):
+            valid_interaction = True
 
+        if valid_interaction:
+            if ent1.rect.colliderect(ent2.rect):
+                ent1.health -= ent2.damage
+                ent2.health -= ent1.damage
+
+    @staticmethod
+    def verify_interaction(entity_list: list[Entity]):
+        for entity in entity_list:
+            EntityMediator.__verify_collision_window(entity)
+
+        for i, entity1 in enumerate(entity_list):
+            for entity2 in entity_list[i + 1:]:
+                EntityMediator.__verify_interaction_entity(entity1, entity2)
 
     @staticmethod
     def verify_health(entity_list: list[Entity]):

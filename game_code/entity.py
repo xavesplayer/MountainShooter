@@ -3,7 +3,7 @@
 from abc import ABC, abstractmethod
 import pygame.image
 
-from game_code.Const import ENTITY_HEALTH
+from game_code.Const import ENTITY_DAMAGE, ENTITY_HEALTH
 
 class Entity(ABC):
     def __init__(self, name: str, position: tuple):
@@ -12,6 +12,7 @@ class Entity(ABC):
         self.rect = self.surf.get_rect(left=position[0], top=position[1])
         self.speed = 0
         self.health = ENTITY_HEALTH[self.name]
+        self.damage = ENTITY_DAMAGE[self.name]
 
     @abstractmethod
     def move(self, ):
