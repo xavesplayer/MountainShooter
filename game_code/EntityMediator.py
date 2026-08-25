@@ -8,7 +8,7 @@ from game_code.PlayerShot import PlayerShot
 class EntityMediator:
     
     @staticmethod
-    def __verify_collision_window(ent: Entity): # __ faz o método ser privado à classe
+    def __verify_collision_window(ent: Entity): # __ Make the method be private to the class
         if isinstance(ent, Enemy):
             if ent.rect.right < 0:
                 ent.health = 0
@@ -24,8 +24,11 @@ class EntityMediator:
     @staticmethod
     def verify_collision(entity_list: list[Entity]):
         for i in range(len(entity_list)):
-            test_entity = entity_list[i]
-            EntityMediator.__verify_collision_window(test_entity)
+            entity1 = entity_list[i]
+            EntityMediator.__verify_collision_window(entity1)
+        for j in range(len(entity_list)):
+            entity2 = entity_list[j]
+
 
     @staticmethod
     def verify_health(entity_list: list[Entity]):
